@@ -1,0 +1,11 @@
+{
+  "installCommand": "cd mediconnect-frontend && npm ci --include=dev",
+  "buildCommand": "cd mediconnect-frontend && npm run build",
+  "outputDirectory": "mediconnect-frontend/dist",
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ]
+}
