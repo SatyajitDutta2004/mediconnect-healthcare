@@ -8,6 +8,7 @@ import generateToken from "../utils/generateToken.js";
 import asyncHandler from "../utils/asyncHandler.js";
 import createTransporter from "../config/email.js";
 import ApiError from "../utils/ApiError.js";
+import { getFrontendUrl } from "../config/frontendUrl.js";
 
 // Cookie configuration
 const getCookieOptions = () => ({
@@ -23,8 +24,7 @@ const isEmailVerificationConfigured = () =>
     process.env.SMTP_HOST &&
     process.env.SMTP_PORT &&
     process.env.SMTP_USER &&
-    process.env.SMTP_PASS &&
-    process.env.FRONTEND_URL,
+    process.env.SMTP_PASS,
   );
 
 const sendVerificationEmail = async (user) => {
@@ -36,7 +36,7 @@ const sendVerificationEmail = async (user) => {
   user.emailVerificationExpire = new Date(Date.now() + 24 * 60 * 60 * 1000);
   await user.save();
 
-  const verificationUrl = `${process.env.FRONTEND_URL}/verify-email/${verificationToken}`;
+  const verificationUrl = `${getFrontendUrl()}/verify-email/${verificationToken}`;
   await createTransporter().sendMail({
     from: process.env.SMTP_USER,
     to: user.email,
@@ -552,7 +552,7 @@ export const forgotPassword = asyncHandler(async (req, res) => {
 
     const transporter = createTransporter();
 
-    const resetUrl = `${process.env.FRONTEND_URL}/reset-password/${resetToken}`;
+    const resetUrl = `${getFrontendUrl()}/reset-password/${resetToken}`;
 
     await transporter.sendMail({
       from: process.env.SMTP_USER,
