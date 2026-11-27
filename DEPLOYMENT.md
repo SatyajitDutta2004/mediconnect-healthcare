@@ -15,11 +15,11 @@ Alternatively, set the Root Directory to `mediconnect-frontend` or `mediconnect-
 Set this environment variable for Production (and Preview if required):
 
 ```env
-VITE_API_URL=https://mediconnect-healthcare-3m9o.onrender.com/api/v1
+VITE_API_URL=https://mediconnect-healthcare-1.onrender.com/api/v1
 VITE_ENABLE_PAYMENTS=false
 ```
 
-The production frontend defaults to this Render API URL if `VITE_API_URL` is unset or set to the local `/api/v1` proxy path. Set the full URL above in Vercel for clarity. The `/api/v1` proxy path is for local development only.
+The production frontend defaults to this Render API URL if `VITE_API_URL` is unset or set to the local `/api/v1` proxy path. Update the Vercel `VITE_API_URL` environment variable to this same URL before redeploying so an existing value for the previous Render service does not override the fallback. The `/api/v1` proxy path is for local development only.
 Keep `VITE_ENABLE_PAYMENTS=false` until Razorpay test credentials are configured in Render. Set it to `true` to show the optional payment action; appointments do not depend on payment.
 
 ## Render API

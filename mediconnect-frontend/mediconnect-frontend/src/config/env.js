@@ -1,4 +1,4 @@
-const productionApiUrl = "https://mediconnect-healthcare-3m9o.onrender.com/api/v1";
+const productionApiUrl = "https://mediconnect-healthcare-1.onrender.com/api/v1";
 const configuredApiUrl = import.meta.env.VITE_API_URL?.trim();
 
 export const API_URL = import.meta.env.PROD
