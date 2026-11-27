@@ -394,6 +394,33 @@
   opacity: .7;
 }
 
+.signin-register-cta {
+  min-height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 15px;
+  border: 1px solid #c9dedb;
+  border-radius: 10px;
+  background: #f7fbfa;
+  color: #0f766e;
+  font-size: 12px;
+  font-weight: 800;
+  text-decoration: none;
+  transition: background .16s ease, border-color .16s ease;
+}
+
+.signin-register-cta:hover {
+  border-color: #0f766e;
+  background: #edf7f5;
+}
+
+.signin-register-cta:focus-visible {
+  outline: 3px solid #99d5cd;
+  outline-offset: 2px;
+}
+
 .signin-footer-note {
   margin: -4px 0 0;
   color: #819198;

@@ -163,8 +163,17 @@ export default function Login({ forcedRole }) {
             {!busy && <ArrowRight size={18}/>}
           </button>
 
+          {selectedRole === "patient" && (
+            <Link className="signin-register-cta" to="/register">
+              <span>New to MediConnect? Create a patient account</span>
+              <ArrowRight size={17}/>
+            </Link>
+          )}
+
           {selectedRole === "admin" ? (
             <p className="signin-footer-note">Administrator access is limited to the configured account. <Link to={forcedRole ? "/login" : "/admin/login"}>{forcedRole ? "Use standard sign-in" : "Open admin sign-in"}</Link></p>
+          ) : selectedRole === "patient" ? (
+            <p className="signin-footer-note">Doctor accounts require administrator approval.</p>
           ) : (
             <p className="signin-footer-note">
               New {selectedRole}s can <Link to="/register">create an account</Link>. Doctor accounts require admin approval.
