@@ -4,7 +4,13 @@ The deployment configuration targets Vercel (frontend), Render (API), and MongoD
 
 ## Vercel frontend
 
-Create a Vercel project with the frontend root directory set to `mediconnect-frontend/mediconnect-frontend` (the folder containing the frontend `package.json`). The included `vercel.json` installs development dependencies for the build (`vite` is a build-time dependency), runs `npm run build`, uses `dist` output, and configures the React Router fallback. In Vercel project settings, use the same root directory and leave the install/build commands to `vercel.json` (or set Install Command to `npm ci --include=dev` and Build Command to `npm run build`).
+Create a Vercel project with the repository root (`.`) as its Root Directory. The root `vercel.json` explicitly installs dependencies and builds the frontend from `mediconnect-frontend/mediconnect-frontend`, then serves its `dist` folder with the React Router fallback. Leave the install/build commands to `vercel.json`; if overriding them in Vercel settings, use:
+
+- Install Command: `cd mediconnect-frontend/mediconnect-frontend && npm ci --include=dev`
+- Build Command: `cd mediconnect-frontend/mediconnect-frontend && npm run build`
+- Output Directory: `mediconnect-frontend/mediconnect-frontend/dist`
+
+Alternatively, set the Root Directory to `mediconnect-frontend/mediconnect-frontend` and use the `vercel.json` in that folder.
 
 Set this environment variable for Production (and Preview if required):
 
