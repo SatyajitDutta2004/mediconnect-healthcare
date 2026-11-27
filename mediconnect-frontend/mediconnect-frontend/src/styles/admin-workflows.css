@@ -1,0 +1,100 @@
+.form-grid textarea {
+  width: 100%;
+  min-height: 84px;
+  border: 1px solid #dfe7e9;
+  border-radius: 8px;
+  padding: 10px 12px;
+  background: #fff;
+  outline: 0;
+  color: #29424f;
+  font: inherit;
+  font-size: 12px;
+  resize: vertical;
+}
+
+.form-grid textarea:focus {
+  border-color: #67aaa0;
+  box-shadow: 0 0 0 3px #e6f4f1;
+}
+
+.form-grid label.full-width {
+  grid-column: 1 / -1;
+}
+
+.stack-list {
+  display: grid;
+  gap: 12px;
+}
+
+.list-card {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.list-card-main {
+  min-width: 0;
+  flex: 1;
+}
+
+.list-card h3 {
+  margin: 0 0 7px;
+  color: #203947;
+  font: 700 14px Manrope, sans-serif;
+}
+
+.list-card p {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 7px 0 0;
+  color: #718096;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.list-card .form-grid {
+  margin-top: 14px;
+}
+
+.text-button {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--teal);
+  font: inherit;
+  font-weight: 700;
+  text-align: left;
+}
+
+.selected-row {
+  background: #f3faf8;
+}
+
+.status-active,
+.status-verified,
+.status-visible {
+  background: #e6f5ed;
+  color: #278254;
+}
+
+.status-inactive,
+.status-unverified,
+.status-hidden {
+  background: #fff0ef;
+  color: #c15d57;
+}
+
+@media (max-width: 760px) {
+  .form-grid label.full-width {
+    grid-column: auto;
+  }
+
+  .list-card {
+    flex-direction: column;
+  }
+}

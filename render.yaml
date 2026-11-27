@@ -1,0 +1,44 @@
+services:
+  - type: web
+    name: mediconnect-backend
+    runtime: node
+    plan: starter
+    rootDir: MediConnect-Backend
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /api/v1/health
+    disk:
+      name: mediconnect-medical-reports
+      mountPath: /opt/render/project/src/MediConnect-Backend/uploads/medical-reports
+      sizeGB: 1
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: TRUST_PROXY_HOPS
+        value: "1"
+      - key: MONGO_URI
+        sync: false
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: FRONTEND_URL
+        sync: false
+      - key: APP_TIME_ZONE
+        value: Asia/Kolkata
+      - key: JITSI_DOMAIN
+        value: meet.jit.si
+      - key: COOKIE_EXPIRE
+        value: "7"
+      - key: SMTP_HOST
+        sync: false
+      - key: SMTP_PORT
+        sync: false
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASS
+        sync: false
+      - key: RAZORPAY_KEY_ID
+        sync: false
+      - key: RAZORPAY_KEY_SECRET
+        sync: false

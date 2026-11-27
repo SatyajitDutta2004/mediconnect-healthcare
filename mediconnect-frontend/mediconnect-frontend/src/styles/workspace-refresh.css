@@ -1,0 +1,267 @@
+:root {
+  --teal: #087f75;
+  --teal-dark: #09665f;
+  --ink: #173442;
+  --muted: #71838b;
+  --line: #e4ecee;
+  --surface: #fff;
+  --shadow: 0 12px 32px rgba(21, 54, 68, .06);
+}
+
+body {
+  background:
+    radial-gradient(ellipse at 92% 8%, rgba(15, 118, 110, .035), transparent 30%),
+    #f4f7f8;
+}
+
+button,
+a,
+input,
+select,
+textarea {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid rgba(32, 164, 146, .34);
+  outline-offset: 2px;
+}
+
+.sidebar {
+  border-right: 0;
+  background: linear-gradient(180deg, #123744, #102f3b 78%, #0d2934);
+  color: #eff8f6;
+  box-shadow: 8px 0 30px rgba(16, 45, 56, .08);
+}
+
+.brand strong {
+  color: #f3fbfa;
+}
+
+.brand span,
+.workspace-label {
+  color: #91b4b1;
+}
+
+.brand-mark {
+  background: rgba(165, 230, 215, .13);
+  color: #a9e3d3;
+}
+
+.nav-link {
+  color: #bed0d1;
+  transition: background .17s ease, color .17s ease, transform .17s ease;
+}
+
+.nav-link:hover {
+  transform: translateX(2px);
+  background: rgba(207, 240, 233, .09);
+  color: #fff;
+}
+
+.nav-link.active {
+  background: #d7f0e9;
+  color: #0c625a;
+  box-shadow: 0 5px 16px rgba(5, 23, 30, .13);
+}
+
+.help-card {
+  border-color: rgba(205, 235, 231, .12);
+  background: rgba(228, 249, 242, .08);
+  color: #f0faf8;
+}
+
+.help-card strong {
+  color: #f0faf8;
+}
+
+.help-card p {
+  color: #bad1d0;
+}
+
+.help-card a,
+.logout-link {
+  color: #b8e4d8;
+}
+
+.logout-link:hover {
+  background: rgba(255, 255, 255, .09);
+  color: #fff;
+}
+
+.main-area {
+  background: transparent;
+}
+
+.topbar {
+  border-color: rgba(222, 233, 235, .85);
+  background: rgba(255, 255, 255, .86);
+  box-shadow: 0 3px 20px rgba(25, 55, 67, .025);
+}
+
+.avatar,
+.admin-user-avatar {
+  position: relative;
+  overflow: hidden;
+  flex: none;
+}
+
+.avatar img,
+.admin-user-avatar img,
+.profile-avatar img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.admin-user-cell {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.admin-user-avatar {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border-radius: 50%;
+  background: #e4f4ef;
+  color: #087f75;
+  font-weight: 800;
+}
+
+.profile-avatar {
+  position: relative;
+  overflow: hidden;
+}
+
+.notification-unread .record-info strong {
+  color: #075f58;
+}
+
+.notification-unread .record-icon {
+  box-shadow: inset 0 0 0 1px rgba(8, 127, 117, .12);
+}
+
+.availability-empty-note {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 14px;
+  padding: 12px 14px;
+  border: 1px solid #e1eceb;
+  border-radius: 10px;
+  background: #f7faf9;
+}
+
+.availability-empty-note p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+@media (max-width: 560px) {
+  .availability-empty-note {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+.page-content {
+  padding-top: 37px;
+}
+
+.page-heading h1 {
+  color: #173442;
+  letter-spacing: -1px;
+}
+
+.panel,
+.stat-card,
+.doctor-card,
+.consultation-card,
+.prescription-card {
+  border-color: #e3ebed;
+  border-radius: 16px;
+  box-shadow: 0 8px 25px rgba(23, 52, 66, .045);
+}
+
+.panel {
+  padding: 23px;
+}
+
+.panel-heading h2 {
+  color: #193b49;
+}
+
+.panel-icon,
+.stat-icon,
+.record-icon,
+.doctor-avatar {
+  background: #e4f4ef;
+  color: #087f75;
+}
+
+.btn {
+  transition: transform .16s ease, background .16s ease, box-shadow .16s ease;
+}
+
+.btn-primary {
+  background: #087f75;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: #09665f;
+  box-shadow: 0 5px 14px rgba(8, 127, 117, .2);
+}
+
+th {
+  background: #f4f8f8;
+  color: #70848b;
+}
+
+td {
+  border-color: #eaf0f1;
+}
+
+.form-grid input,
+.form-grid select,
+.auth-card input,
+.auth-card select {
+  border-color: #dce7e9;
+  border-radius: 10px;
+}
+
+.status-confirmed,
+.status-approved,
+.status-completed,
+.status-paid,
+.status-active,
+.status-visible,
+.status-verified {
+  background: #e1f4eb;
+  color: #21744c;
+}
+
+@media (max-width: 760px) {
+  .page-content {
+    padding-top: 26px;
+  }
+
+  .panel {
+    padding: 17px;
+  }
+
+  .sidebar {
+    box-shadow: 16px 0 45px rgba(8, 32, 42, .22);
+  }
+}

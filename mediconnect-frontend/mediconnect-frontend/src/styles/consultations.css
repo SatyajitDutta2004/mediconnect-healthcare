@@ -1,0 +1,17 @@
+.consultation-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.consultation-card{border:1px solid var(--line);border-radius:12px;padding:17px;min-width:0}
+.consultation-card-top{display:flex;align-items:center;justify-content:space-between}
+.consultation-icon{width:38px;height:38px;border-radius:11px;background:#eaf5f2;color:var(--teal);display:grid;place-items:center}
+.consultation-card h3{font:700 14px Manrope,sans-serif;color:#203947;margin:15px 0 4px}
+.consultation-participants{font-size:11px;color:var(--muted);margin:0}
+.consultation-meta{display:grid;gap:7px;margin:15px 0;color:#62757e;font-size:11px}
+.consultation-meta span{display:flex;align-items:center;gap:7px}
+.consultation-note{font-size:10px;color:var(--muted);line-height:1.6;margin:13px 0 0}
+.consultation-actions{margin-top:15px;flex-wrap:wrap}
+.consultation-filter{display:flex;align-items:center;gap:9px;color:var(--muted);font-size:11px;font-weight:700}
+.consultation-tools{display:flex;align-items:center;gap:10px}
+.consultation-filter select{height:36px;border:1px solid #dfe7e9;border-radius:8px;padding:0 10px;background:#fff;color:#29424f;font-size:11px}
+.consultation-pagination{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:18px}
+.consultation-pagination span{font-size:11px;color:var(--muted)}
+.status-ongoing{background:#e8f0ff;color:#456db0}
+@media(max-width:760px){.consultation-grid{grid-template-columns:1fr}.consultation-filter{align-items:flex-start;flex-direction:column}.consultation-tools{align-items:flex-end}}
