@@ -9,6 +9,8 @@ export default function Register() {
   const { register } = useAuth();
   const navigate = useNavigate();
   const [busy, setBusy] = useState(false);
+  const [errorMessage, setErrorMessage] = useState("");
+  const [canResendVerification, setCanResendVerification] = useState(false);
   const [form, setForm] = useState({
     name: "",
     email: "",
@@ -26,6 +28,8 @@ export default function Register() {
   const submit = async (e) => {
     e.preventDefault();
     setBusy(true);
+    setErrorMessage("");
+    setCanResendVerification(false);
     try {
       const payload = { ...form };
       if (payload.role === "doctor") {
@@ -43,10 +47,18 @@ export default function Register() {
         delete payload.licenseNumber;
       }
 
-      await register(payload);
-      toast.success("Check your email to verify your account before signing in.");
-      navigate("/login");
-    } catch (error) { toast.error(getErrorMessage(error)); }
+      const result = await register(payload);
+      toast.success(result.message || "Check your email to verify your account before signing in.");
+      navigate("/verify-email", { state: { email: form.email } });
+    } catch (error) {
+      const message = getErrorMessage(error);
+      setErrorMessage(message);
+      setCanResendVerification(
+        error?.code === "ECONNABORTED" ||
+        (error?.response?.status === 503 && /account (was created|already exists)/i.test(message)),
+      );
+      toast.error(message);
+    }
     finally { setBusy(false); }
   };
 
@@ -72,7 +84,9 @@ export default function Register() {
             <label>Consultation fee (INR)<input name="consultationFee" type="number" min="0" step="any" required value={form.consultationFee} onChange={change}/></label>
             <label className="full-field">Medical license number<input name="licenseNumber" required value={form.licenseNumber} onChange={change}/></label>
           </>}
-          <button className="btn btn-primary btn-full" disabled={busy}>{busy ? "Creating account…" : "Create account"}</button>
+          {errorMessage && <p className="signin-error" role="alert">{errorMessage}</p>}
+          <button className="btn btn-primary btn-full" disabled={busy}>{busy ? "Creating account and sending verification email…" : "Create account"}</button>
+          {canResendVerification && <p className="auth-switch">Your account may already exist. <Link to="/verify-email" state={{ email: form.email }}>Resend verification</Link> before registering again.</p>}
           <p className="auth-switch">Already registered? <Link to="/login">Sign in</Link></p>
           <p className="auth-switch"><Link to="/verify-email">Resend email verification</Link></p>
           <p className="tiny-note">Doctor accounts may require administrator approval before accessing doctor features.</p>

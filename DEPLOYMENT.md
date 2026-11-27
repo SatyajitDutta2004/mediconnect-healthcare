@@ -37,6 +37,7 @@ Set these values in Render's environment settings:
 - `RAZORPAY_KEY_ID` and `RAZORPAY_KEY_SECRET`: required to enable payments; use Razorpay test credentials until verified.
 
 Render generates `JWT_SECRET` from the Blueprint. Never commit `.env` files or put private credentials in `VITE_` variables.
+Patient and doctor registration requires working SMTP settings to send email verification. Registration and resend attempts now have bounded SMTP timeouts; if delivery fails after an account is saved, the user can request a new verification email without creating a duplicate account.
 
 ### Administrator access
 

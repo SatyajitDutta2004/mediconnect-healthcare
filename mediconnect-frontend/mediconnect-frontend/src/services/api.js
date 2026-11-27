@@ -31,6 +31,9 @@ export const getData = (response) =>
   response?.data?.data ?? response?.data?.user ?? response?.data;
 
 export const getErrorMessage = (error) => {
+  if (error?.code === "ECONNABORTED") {
+    return "Registration timed out while waiting for the server. Your account may already exist; use Resend verification before trying again.";
+  }
   const validationErrors = error?.response?.data?.errors;
   if (Array.isArray(validationErrors) && validationErrors.length) {
     return validationErrors

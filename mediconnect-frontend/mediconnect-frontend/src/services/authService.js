@@ -6,7 +6,7 @@ export const authService = {
     return response.data;
   },
   async register(payload) {
-    const response = await api.post("/auth/register", payload);
+    const response = await api.post("/auth/register", payload, { timeout: 25_000 });
     return response.data;
   },
   async me() {

@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link, useParams } from "react-router-dom";
+import { Link, useLocation, useParams } from "react-router-dom";
 import { HeartPulse } from "lucide-react";
 import toast from "react-hot-toast";
 import { authService } from "../../services/authService";
@@ -7,21 +7,26 @@ import { getErrorMessage } from "../../services/api";
 
 export default function VerifyEmail() {
   const { token } = useParams();
+  const location = useLocation();
   const [state, setState] = useState({ loading: true, error: "" });
-  const [email, setEmail] = useState("");
+  const [verified, setVerified] = useState(false);
+  const [email, setEmail] = useState(location.state?.email || "");
   const [resending, setResending] = useState(false);
   const [resendMessage, setResendMessage] = useState("");
 
   useEffect(() => {
     if (!token) {
-      setState({ loading: false, error: "Request a new verification link using your registration email address." });
+      setState({ loading: false, error: "" });
       return undefined;
     }
 
     let active = true;
     authService.verifyEmail(token)
       .then(() => {
-        if (active) setState({ loading: false, error: "" });
+        if (active) {
+          setVerified(true);
+          setState({ loading: false, error: "" });
+        }
       })
       .catch(error => {
         if (!active) return;
@@ -52,9 +57,9 @@ export default function VerifyEmail() {
       <section className="auth-form-side">
         <div className="auth-card">
           <span className="eyebrow">EMAIL VERIFICATION</span>
-          <h2>{state.loading ? "Verifying your email…" : state.error ? "Verification failed" : "Email verified"}</h2>
-          <p className="muted">{state.loading ? "Please wait while we validate your link." : state.error || "Your email is verified. You can now sign in."}</p>
-          {!state.loading && state.error && <form className="auth-card" onSubmit={resend}>
+          <h2>{state.loading ? token ? "Verifying your email…" : "Check your email" : state.error ? "Verification failed" : verified ? "Email verified" : "Check your email"}</h2>
+          <p className="muted">{state.loading ? token ? "Please wait while we validate your link." : "Enter your registration email to receive a verification link." : state.error || (verified ? "Your email is verified. You can now sign in." : "Check your inbox for the verification link. If it did not arrive, request another below.")}</p>
+          {!state.loading && !verified && <form className="auth-card" onSubmit={resend}>
             <label>Email address<input type="email" autoComplete="email" value={email} onChange={event => setEmail(event.target.value)} required/></label>
             <button className="btn btn-primary btn-full" disabled={resending}>{resending ? "Sending…" : "Resend verification link"}</button>
             {resendMessage && <p className="muted" role="status">{resendMessage}</p>}

@@ -18,6 +18,33 @@ const getCookieOptions = () => ({
   path: "/",
 });
 
+const isEmailVerificationConfigured = () =>
+  Boolean(
+    process.env.SMTP_HOST &&
+    process.env.SMTP_PORT &&
+    process.env.SMTP_USER &&
+    process.env.SMTP_PASS &&
+    process.env.FRONTEND_URL,
+  );
+
+const sendVerificationEmail = async (user) => {
+  const verificationToken = crypto.randomBytes(32).toString("hex");
+  user.emailVerificationToken = crypto
+    .createHash("sha256")
+    .update(verificationToken)
+    .digest("hex");
+  user.emailVerificationExpire = new Date(Date.now() + 24 * 60 * 60 * 1000);
+  await user.save();
+
+  const verificationUrl = `${process.env.FRONTEND_URL}/verify-email/${verificationToken}`;
+  await createTransporter().sendMail({
+    from: process.env.SMTP_USER,
+    to: user.email,
+    subject: "Verify your MediConnect email",
+    html: `<p>Verify your email address to activate your account.</p><p><a href="${verificationUrl}">Verify email</a></p><p>This link expires in 24 hours.</p>`,
+  });
+};
+
 // Send token in response and cookie
 const sendTokenResponse = (user, statusCode, message, res, activeRole = user.role) => {
   const token = generateToken(user._id, user.tokenVersion, activeRole);
@@ -68,10 +95,34 @@ export const registerUser = asyncHandler(async (req, res) => {
     });
   }
 
+  if (!isEmailVerificationConfigured()) {
+    throw new ApiError(
+      503,
+      "Email verification is not configured. Please contact support before creating an account.",
+    );
+  }
+
   // Check existing user
   const existingUser = await User.findOne({ email });
 
   if (existingUser) {
+    if (existingUser.emailVerificationRequired && !existingUser.isEmailVerified) {
+      try {
+        await sendVerificationEmail(existingUser);
+      } catch (error) {
+        console.error("Registration verification email retry failed:", error.message);
+        throw new ApiError(
+          503,
+          "Your account already exists, but we couldn't send the verification email. Use Resend verification to try again.",
+        );
+      }
+
+      return res.status(200).json({
+        success: true,
+        message: "Your account already exists. A new verification email has been sent.",
+      });
+    }
+
     return res.status(409).json({
       success: false,
       message: "Email is already registered",
@@ -139,38 +190,13 @@ export const registerUser = asyncHandler(async (req, res) => {
     throw error;
   }
 
-  const verificationToken = crypto.randomBytes(32).toString("hex");
-  user.emailVerificationToken = crypto
-    .createHash("sha256")
-    .update(verificationToken)
-    .digest("hex");
-  user.emailVerificationExpire = new Date(Date.now() + 24 * 60 * 60 * 1000);
-  await user.save();
-
   try {
-    if (
-      !process.env.SMTP_HOST ||
-      !process.env.SMTP_PORT ||
-      !process.env.SMTP_USER ||
-      !process.env.SMTP_PASS ||
-      !process.env.FRONTEND_URL
-    ) {
-      throw new Error("Email verification settings are incomplete");
-    }
-
-    const transporter = createTransporter();
-    const verificationUrl = `${process.env.FRONTEND_URL}/verify-email/${verificationToken}`;
-    await transporter.sendMail({
-      from: process.env.SMTP_USER,
-      to: user.email,
-      subject: "Verify your MediConnect email",
-      html: `<p>Verify your email address to activate your account.</p><p><a href="${verificationUrl}">Verify email</a></p><p>This link expires in 24 hours.</p>`,
-    });
+    await sendVerificationEmail(user);
   } catch (error) {
     console.error("Registration verification email failed:", error.message);
     throw new ApiError(
       503,
-      "Unable to send verification email. Please try again later.",
+      "Your account was created, but we couldn't send the verification email. Use Resend verification to try again.",
     );
   }
 
@@ -318,13 +344,7 @@ export const resendVerificationEmail = asyncHandler(async (req, res) => {
     return res.status(400).json({ success: false, message: "Email address is required." });
   }
 
-  if (
-    !process.env.SMTP_HOST ||
-    !process.env.SMTP_PORT ||
-    !process.env.SMTP_USER ||
-    !process.env.SMTP_PASS ||
-    !process.env.FRONTEND_URL
-  ) {
+  if (!isEmailVerificationConfigured()) {
     throw new ApiError(503, "Email delivery is not configured. Please contact support.");
   }
 
@@ -336,19 +356,8 @@ export const resendVerificationEmail = asyncHandler(async (req, res) => {
     });
   }
 
-  const verificationToken = crypto.randomBytes(32).toString("hex");
-  user.emailVerificationToken = crypto.createHash("sha256").update(verificationToken).digest("hex");
-  user.emailVerificationExpire = new Date(Date.now() + 24 * 60 * 60 * 1000);
-  await user.save();
-
   try {
-    const verificationUrl = `${process.env.FRONTEND_URL}/verify-email/${verificationToken}`;
-    await createTransporter().sendMail({
-      from: process.env.SMTP_USER,
-      to: user.email,
-      subject: "Verify your MediConnect email",
-      html: `<p>Verify your email address to activate your account.</p><p><a href="${verificationUrl}">Verify email</a></p><p>This link expires in 24 hours.</p>`,
-    });
+    await sendVerificationEmail(user);
   } catch (error) {
     console.error("Verification email resend failed:", error.message);
     throw new ApiError(503, "Unable to send the verification email. Please try again later.");
