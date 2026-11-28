@@ -1,4 +1,5 @@
-const productionFrontendUrl = "https://mediconnect-healthcare-mediconnect.vercel.app";
+const productionFrontendUrl =
+  "https://mediconnect-healthcare-mediconnect-seven.vercel.app";
 
 export const getFrontendUrl = () => {
   const configuredOrigins = (process.env.FRONTEND_URL || "")
