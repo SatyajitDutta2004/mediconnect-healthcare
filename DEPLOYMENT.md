@@ -19,7 +19,7 @@ VITE_API_URL=https://mediconnect-healthcare-1.onrender.com/api/v1
 VITE_ENABLE_PAYMENTS=false
 ```
 
-The production frontend defaults to this Render API URL if `VITE_API_URL` is unset or set to the local `/api/v1` proxy path. Update the Vercel `VITE_API_URL` environment variable to this same URL before redeploying so an existing value for the previous Render service does not override the fallback. The `/api/v1` proxy path is for local development only.
+The production frontend always uses this canonical Render API URL for any `*.onrender.com` `VITE_API_URL` value, including values left over from an older deployment. Set `VITE_API_URL` to this URL or leave it unset; the `/api/v1` proxy path is for local development only. A non-Render HTTPS API domain can still be configured explicitly.
 Keep `VITE_ENABLE_PAYMENTS=false` until Razorpay test credentials are configured in Render. Set it to `true` to show the optional payment action; appointments do not depend on payment.
 
 ## Render API

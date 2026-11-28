@@ -42,7 +42,7 @@ export const getErrorMessage = (error) => {
   }
   if (error?.response?.data?.message) return error.response.data.message;
   if (error?.request && !error?.response) {
-    return "Cannot reach the API. In development, check that the backend is running at VITE_API_PROXY_TARGET (default http://localhost:4000). In production, verify VITE_API_URL and the backend CORS settings.";
+    return `Cannot reach the API at ${API_URL}. In development, ensure the backend is running and VITE_API_PROXY_TARGET is correct. In production, verify the backend is deployed and accepts this frontend origin.`;
   }
   return error?.message || "Something went wrong";
 };
