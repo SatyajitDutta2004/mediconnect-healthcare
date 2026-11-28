@@ -54,6 +54,24 @@ const allowedFrontendOrigins = new Set(
     }
   }).filter(Boolean),
 );
+const vercelPreviewHostname =
+  /^mediconnect-healthcare-mediconnect(?:-[a-z0-9-]+)?\.vercel\.app$/;
+
+const isAllowedFrontendOrigin = (origin) => {
+  if (!origin || allowedFrontendOrigins.has(origin)) {
+    return true;
+  }
+
+  try {
+    const url = new URL(origin);
+    return (
+      url.protocol === "https:" &&
+      vercelPreviewHostname.test(url.hostname.toLowerCase())
+    );
+  } catch {
+    return false;
+  }
+};
 
 // Security and parsing middleware
 app.use(helmet());
@@ -61,7 +79,7 @@ app.use(helmet());
 app.use(
   cors({
     origin: (origin, callback) => {
-      callback(null, !origin || allowedFrontendOrigins.has(origin));
+      callback(null, isAllowedFrontendOrigin(origin));
     },
     credentials: true,
   }),

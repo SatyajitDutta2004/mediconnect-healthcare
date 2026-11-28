@@ -31,7 +31,7 @@ Set these values in Render's environment settings:
 - `MONGO_URI`: MongoDB Atlas connection string. Configure Atlas network access for the Render service.
 - `TRUST_PROXY_HOPS=1` is set by the included Render Blueprint so rate limits use the visitor IP forwarded by Render, rather than grouping all visitors under the proxy IP.
 - `ADMIN_EMAIL`: email address allowed to sign in as the provisioned administrator.
-- `FRONTEND_URL`: exact deployed frontend origin (no path). The current production origin `https://mediconnect-healthcare-mediconnect.vercel.app` is allowed by default and used for production email links if this variable is unset or points to localhost; set it for a different custom domain or additional comma-separated origins.
+- `FRONTEND_URL`: exact deployed frontend origin (no path). The current production origin `https://mediconnect-healthcare-mediconnect.vercel.app` and HTTPS preview deployments for this Vercel project are allowed by default. This value is used for production email links if unset or pointing to localhost; set it for a different custom domain or additional comma-separated origins.
 - `JITSI_DOMAIN`: HTTPS Jitsi host used for video rooms. The Blueprint defaults to `meet.jit.si` for development/demo use; use an organization-managed video provider/domain before handling real patient consultations.
 - `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`: production email provider credentials.
 - `RAZORPAY_KEY_ID` and `RAZORPAY_KEY_SECRET`: required to enable payments; use Razorpay test credentials until verified.
